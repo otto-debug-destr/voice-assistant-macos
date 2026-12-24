@@ -1,0 +1,25 @@
+# Règles de Jarvis (modifiable à la main). Relu automatiquement.
+# Approbations permanentes : une classe PRÉCISE d'actions L2, révocable, avec date d'expiration.
+# Elles ne s'appliquent JAMAIS dans un tour qui a lu du contenu externe (mail, web, fichier).
+standing_approvals: []
+#  - tool: telegram_send_me          # nom exact de l'outil
+#    match: {}                       # contraintes sur les arguments (glob), ex. {to: "*@mon-ecole.fr"}
+#    expires: 2026-12-31
+#    note: "exemple"
+
+# Expéditeurs dont un mail urgent peut vous alerter même pendant les heures calmes (morceaux d'adresse ou de nom).
+urgent_senders: []
+
+# Heures calmes : aucune notification sauf urgence.
+quiet_hours: {start: "22:30", end: "07:30"}
+
+# Proactivité (voir proactive.py) ; chaque règle peut être désactivée.
+proactive:
+  morning_briefing: {enabled: true, at: "08:00"}
+  urgent_mail_alert: {enabled: true, every_minutes: 10}
+  meeting_reminder: {enabled: true, minutes_before: 30}
+  nightly_retro: {enabled: true, at: "02:30"}
+
+# Plafonds
+limits:
+  daily_model_calls: 1500

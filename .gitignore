@@ -1,0 +1,24 @@
+# secrets et données personnelles : jamais dans git
+config.json*
+state.json*
+google_token.json*
+outlook_token.json*
+*.db
+*.db-*
+/notes/
+.venv/
+__pycache__/
+viewer/graph-data.js
+viewer/graph-data.js.tmp
+tts-cache/
+voice-samples/
+live_status.json
+live_status.json
+workspace/
+*.bak
+voice-models/
+skills/pending/
+skills/active/
+skills/.work/
+.pytest_cache/
+voix-essais/

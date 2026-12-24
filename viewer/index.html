@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hud.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#02060b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body data-state="idle">
+<div id="bg" aria-hidden="true"></div>
+<canvas id="orb" aria-label="Réseau de notes de Jarvis, sphère interactive" role="img"></canvas>
+<canvas id="hud" aria-hidden="true"></canvas>
+<div id="frame" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="ruler top"></i><i class="ruler bottom"></i></div>
+
+<header id="top">
+  <button id="btn-menu" class="hud-btn" type="button" aria-expanded="false" aria-controls="drawer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16"/></svg><span>MENU</span><i id="badge" hidden></i>
+  </button>
+</header>
+
+<aside id="drawer" hidden aria-label="Menu système">
+  <div class="dh"><span>CONTRÔLES SYSTÈME</span><button id="btn-close" class="x" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <section><h3>AGENT</h3>
+    <button id="m-tasks" type="button" class="row"><span>Tâches et accords</span><b id="m-tasks-s">›</b></button>
+    <button id="m-system" type="button" class="row"><span>État du système</span><b>›</b></button>
+    <button id="m-stopall" type="button" class="row danger"><span id="m-stopall-l">Arrêt d'urgence : stop tout</span><b id="m-stopall-s">STOP</b></button></section>
+  <section><h3>VOIX</h3>
+    <button id="m-text" type="button" class="row"><span>Réponse écrite à l'écran</span><b id="m-text-s">MASQUÉ</b></button>
+    <button id="m-mute" type="button" class="row"><span>Voix de Jarvis</span><b id="m-mute-s">ACTIVE</b></button>
+    <button id="m-stop" type="button" class="row"><span>Interrompre la parole</span><b>ÉCHAP</b></button></section>
+  <section><h3>VISION</h3>
+    <button id="btn-screen" type="button" class="row"><span>Partage d'écran</span><b id="m-screen-s">OFF</b></button></section>
+  <section><h3>MÉMOIRE</h3>
+    <button id="m-know" type="button" class="row"><span>Que sais-tu de moi ?</span><b>›</b></button>
+    <button id="m-journal" type="button" class="row"><span>Journal du jour</span><b>›</b></button>
+    <button id="m-forget" type="button" class="row"><span>Effacer la conversation</span><b>›</b></button></section>
+  <section><h3>CONNECTEURS</h3>
+    <button id="m-conn" type="button" class="row"><span>Tous les connecteurs</span><b>›</b></button>
+    <button id="m-outlook" type="button" class="row"><span>Outlook (agenda, mails)</span><b>›</b></button>
+    <button id="m-google" type="button" class="row"><span>Google (agenda, mails)</span><b>›</b></button>
+    <button id="m-icloud" type="button" class="row"><span>iCloud (agenda Apple)</span><b>›</b></button>
+    <button id="btn-google" type="button" class="row" hidden><span>Connecter Google</span><b>›</b></button>
+    <button id="btn-outlook" type="button" class="row" hidden><span>Connecter Outlook</span><b>›</b></button>
+    <div class="kv"><span>Cerveau</span><b id="k-brain">—</b></div>
+    <div class="kv"><span>Google (agenda, mails)</span><b id="k-google">—</b></div>
+    <div class="kv"><span>Outlook (agenda, mails)</span><b id="k-outlook">—</b></div>
+    <div class="kv"><span>Telegram</span><b id="k-tg">—</b></div></section>
+  <section><h3>SYSTÈME</h3>
+    <div class="kv"><span>Notes</span><b id="chip-notes">—</b></div>
+    <div class="kv"><span>Dernière réponse</span><b id="chip-lat">—</b></div>
+    <button id="m-reload" type="button" class="row"><span>Recharger la galaxie</span><b>↻</b></button></section>
+</aside>
+
+<main id="text">
+  <div id="status" class="state" role="status">EN VEILLE</div>
+  <div id="answer" aria-live="polite"></div>
+  <div id="toast" hidden role="alert">
+    <div class="t-h"><span id="toast-h"></span><b id="toast-n"></b></div>
+    <div id="toast-t"></div>
+    <div id="toast-b"></div>
+  </div>
+</main>
+
+<footer id="dock">
+  <div class="btns">
+    <button id="btn-kbd" class="ob small" type="button" aria-label="Écrire au clavier" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></button>
+    <button id="btn-mic" class="ob big" type="button" aria-label="Micro de Jarvis (répond quand on dit « Jarvis »)" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button id="btn-stop" class="ob small" type="button" aria-label="Interrompre"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg></button>
+  </div>
+  <form id="bar" hidden autocomplete="off"><input id="q" type="text" placeholder="Écrire à Jarvis…" aria-label="Message à Jarvis"><button id="btn-send" type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</footer>
+
+<div id="cmodal" hidden role="dialog" aria-modal="true" aria-labelledby="c-title"><div class="ccard">
+  <div class="dh"><h2 id="c-title">CONNECTEURS</h2><button id="cmodal-x" class="x" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="hint">Vos clés restent sur cet ordinateur, dans le Trousseau macOS (jamais dans un fichier). Elles ne s'affichent jamais ici : seulement leurs 4 derniers caractères. Laisser un champ vide conserve la valeur actuelle.</p>
+  <nav id="c-tabs" aria-label="Aller à un connecteur"></nav>
+  <div id="c-list"></div>
+</div></div>
+<div id="amodal" hidden role="dialog" aria-modal="true" aria-labelledby="a-title"><div class="ccard">
+  <div class="dh"><h2 id="a-title">TÂCHES</h2><button id="amodal-x" class="x" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="a-body"></div>
+</div></div>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="p-title"><div class="card"><button id="modal-x" class="x" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="p-title"></h2><pre id="p-body"></pre></div></div>
+<i id="share-ind" hidden>PARTAGE D'ÉCRAN ACTIF</i>
+
+<script src="graph-data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js" integrity="sha384-aUS0jUAjhhBFNPifgxTHTNcsZDqkbegLd/JKEhJzK3Lyg9nFF1PZ2J++mzKwd8Kz" crossorigin="anonymous"></script>
+<script src="orb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

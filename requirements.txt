@@ -1,0 +1,9 @@
+edge-tts
+keyring
+pyyaml
+ddgs
+lxml
+numpy
+mlx-whisper; sys_platform == "darwin"
+playwright
+pytest
